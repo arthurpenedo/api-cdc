@@ -91,6 +91,12 @@ def test_load_articles_ignora_linhas_em_branco(tmp_path):
     assert [a.artigo for a in load_articles(arq)] == ["1", "2"]
 
 
+def test_load_articles_aceita_arquivo_com_bom(tmp_path):
+    arq = tmp_path / "bom.jsonl"
+    arq.write_text('{"artigo": "1", "texto": "Um."}\n', encoding="utf-8-sig")
+    assert [a.artigo for a in load_articles(arq)] == ["1"]
+
+
 def test_stem_nao_corta_palavra_curta_e_troca_sufixo():
     assert tokenize("mes") == ["mes"]
     assert tokenize("obrigações") == ["obrigacao"]

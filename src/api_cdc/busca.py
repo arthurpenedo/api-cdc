@@ -57,7 +57,7 @@ class Hit:
 
 
 def load_articles(path: Path = DATA) -> list[Article]:
-    lines = path.read_text(encoding="utf-8").splitlines()
+    lines = path.read_text(encoding="utf-8-sig").splitlines()
     return [Article(**json.loads(line)) for line in lines if line.strip()]
 
 
