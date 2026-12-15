@@ -48,7 +48,7 @@ Medidos em 20/10/2026 com `python scripts/medir.py` (Windows, Python 3.13, FastA
 - **Tempo de resposta de `/buscar`:** mediana **4,1 ms**, p95 4,8 ms, máximo 5,7 ms (inclui roteamento, validação e JSON do FastAPI; **não** inclui rede).
 - **Qualidade da busca:** hit@3 de **56,9%**, igual ao BM25 do cdc-rag (a mesma implementação e as mesmas 58 perguntas). Há um teste que falha se cair abaixo de 50%.
 - **Tamanho da imagem Docker:** **136 MB**, lido no log do job `docker` do [`ci.yml`](.github/workflows/ci.yml) (`docker images`, execução de 02/11/2026). O mesmo job testa `/saude` e `/buscar` dentro do contêiner.
-- **Testes:** 9 testes (`pytest`), mais `ruff` no CI.
+- **Testes:** 34 testes (`pytest`), mais `ruff` no CI.
 
 ## Arquitetura
 
